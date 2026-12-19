@@ -5,7 +5,7 @@
 
 - 利用者：子ども1人（小学3年生）＋管理する大人1人
 - 端末：Androidタブレット1台（Chrome）。横向き・縦向きどちらでも崩れないこと
-- 個人利用のみ（外部公開・販売なし）。外部サーバー・外部APIは使わない
+- 個人利用のみ（販売なし）。配信はGitHub Pagesのみで、データ保存用の外部サーバーや外部APIは使わない
 - 開発はClaude Code。統括の大人はプログラミング初心者なので、作業の区切りごとに「何ができたか」「タブレットでどう確認するか」を日本語でわかりやすく説明すること
 
 ---
@@ -18,24 +18,26 @@
 - 形式：PNG（背景透過済み）
 - ファイル名のルール：`stage番号_すがた_色.png`
 - 色：`white`（白）／`orange`（オレンジ）／`green`（みどり）／`turquoise`（ターコイズ）
-- 合計：11すがた × 4色 ＝ **44枚**
+- 合計：12すがた × 4色 ＝ **48枚**
 
 | No. | すがた（画面に出す名前） | 白 | オレンジ | みどり | ターコイズ |
 |---|---|---|---|---|---|
 | 1 | たまご | stage01_egg_white.png | stage01_egg_orange.png | stage01_egg_green.png | stage01_egg_turquoise.png |
-| 2 | へびの子ども | stage02_snake_child_white.png | stage02_snake_child_orange.png | stage02_snake_child_green.png | stage02_snake_child_turquoise.png |
-| 3 | へびの大人 | stage03_snake_adult_white.png | stage03_snake_adult_orange.png | stage03_snake_adult_green.png | stage03_snake_adult_turquoise.png |
-| 4 | ヤモリの子ども | stage04_gecko_child_white.png | stage04_gecko_child_orange.png | stage04_gecko_child_green.png | stage04_gecko_child_turquoise.png |
-| 5 | ヤモリの大人 | stage05_gecko_adult_white.png | stage05_gecko_adult_orange.png | stage05_gecko_adult_green.png | stage05_gecko_adult_turquoise.png |
-| 6 | ユニコーンの角をもったヤモリの大人 | stage06_gecko_horn_white.png | stage06_gecko_horn_orange.png | stage06_gecko_horn_green.png | stage06_gecko_horn_turquoise.png |
-| 7 | ユニコーンの角としっぽをもったヤモリの大人 | stage07_gecko_horn_tail_white.png | stage07_gecko_horn_tail_orange.png | stage07_gecko_horn_tail_green.png | stage07_gecko_horn_tail_turquoise.png |
-| 8 | ユニコーンの子ども | stage08_unicorn_child_white.png | stage08_unicorn_child_orange.png | stage08_unicorn_child_green.png | stage08_unicorn_child_turquoise.png |
-| 9 | ユニコーンの大人 | stage09_unicorn_adult_white.png | stage09_unicorn_adult_orange.png | stage09_unicorn_adult_green.png | stage09_unicorn_adult_turquoise.png |
-| 10 | 巨大鳥の子ども | stage10_bird_child_white.png | stage10_bird_child_orange.png | stage10_bird_child_green.png | stage10_bird_child_turquoise.png |
-| 11 | 巨大鳥の大人（ゴール） | stage11_bird_adult_white.png | stage11_bird_adult_orange.png | stage11_bird_adult_green.png | stage11_bird_adult_turquoise.png |
+| 2 | とかげのあかちゃん | stage02_lizard_baby_white.png | stage02_lizard_baby_orange.png | stage02_lizard_baby_green.png | stage02_lizard_baby_turquoise.png |
+| 3 | へびの子ども | stage03_snake_child_white.png | stage03_snake_child_orange.png | stage03_snake_child_green.png | stage03_snake_child_turquoise.png |
+| 4 | へびの大人 | stage04_snake_adult_white.png | stage04_snake_adult_orange.png | stage04_snake_adult_green.png | stage04_snake_adult_turquoise.png |
+| 5 | ヤモリの子ども | stage05_gecko_child_white.png | stage05_gecko_child_orange.png | stage05_gecko_child_green.png | stage05_gecko_child_turquoise.png |
+| 6 | ヤモリの大人 | stage06_gecko_adult_white.png | stage06_gecko_adult_orange.png | stage06_gecko_adult_green.png | stage06_gecko_adult_turquoise.png |
+| 7 | ユニコーンの角をもったヤモリの大人 | stage07_gecko_horn_white.png | stage07_gecko_horn_orange.png | stage07_gecko_horn_green.png | stage07_gecko_horn_turquoise.png |
+| 8 | ユニコーンの角としっぽをもったヤモリの大人 | stage08_gecko_horn_tail_white.png | stage08_gecko_horn_tail_orange.png | stage08_gecko_horn_tail_green.png | stage08_gecko_horn_tail_turquoise.png |
+| 9 | ユニコーンの子ども | stage09_unicorn_child_white.png | stage09_unicorn_child_orange.png | stage09_unicorn_child_green.png | stage09_unicorn_child_turquoise.png |
+| 10 | ユニコーンの大人 | stage10_unicorn_adult_white.png | stage10_unicorn_adult_orange.png | stage10_unicorn_adult_green.png | stage10_unicorn_adult_turquoise.png |
+| 11 | 巨大鳥の子ども | stage11_bird_child_white.png | stage11_bird_child_orange.png | stage11_bird_child_green.png | stage11_bird_child_turquoise.png |
+| 12 | 巨大鳥の大人（ゴール） | stage12_bird_adult_white.png | stage12_bird_adult_orange.png | stage12_bird_adult_green.png | stage12_bird_adult_turquoise.png |
 
 **画像の取り扱いルール（厳守）**
 - 子どもの絵のファイルは**加工・上書き・再保存しない**（色変更、トリミング、圧縮、AIによる補正をしない）
+- ファイル名の変更が必要な場合は `git mv` で名前だけを変え、変更前後でSHA-256が同じことを確認して報告する
 - 表示サイズの調整はCSSで行う（縦横比を保つ `object-fit: contain`）
 - 画像が見つからない場合は、すがたの名前を書いた仮の丸い図形を表示し、ゲームが止まらないようにする
 
@@ -91,7 +93,7 @@
    - 必要数に達したら進化演出へ
 6. **進化演出**
    - 雪の結晶の花びらがふわふわまう
-   - 「◯◯に しんかした！」（◯◯はすがたの名前。例：「へびの子どもに しんかした！」）
+   - 「◯◯に しんかした！」（◯◯はすがたの名前。例：「とかげのあかちゃんに しんかした！」）
    - 生き物がよろこんでぴょんぴょんはねる
    - 「キラキラ〜♪」の音
 7. **ゴール後（巨大鳥の大人）**：6章を参照
@@ -113,16 +115,17 @@
 
 | 進化 | 必要な花 | 累計 |
 |---|---|---|
-| たまご → へびの子ども | 4 | 4 |
-| → へびの大人 | 6 | 10 |
-| → ヤモリの子ども | 8 | 18 |
-| → ヤモリの大人 | 10 | 28 |
-| → 角をもったヤモリの大人 | 10 | 38 |
-| → 角としっぽをもったヤモリの大人 | 12 | 50 |
-| → ユニコーンの子ども | 12 | 62 |
-| → ユニコーンの大人 | 14 | 76 |
-| → 巨大鳥の子ども | 16 | 92 |
-| → 巨大鳥の大人 | 16 | **108** |
+| たまご → とかげのあかちゃん | 4 | 4 |
+| → へびの子ども | 6 | 10 |
+| → へびの大人 | 8 | 18 |
+| → ヤモリの子ども | 8 | 26 |
+| → ヤモリの大人 | 10 | 36 |
+| → 角をもったヤモリの大人 | 10 | 46 |
+| → 角としっぽをもったヤモリの大人 | 12 | 58 |
+| → ユニコーンの子ども | 12 | 70 |
+| → ユニコーンの大人 | 14 | 84 |
+| → 巨大鳥の子ども | 14 | 98 |
+| → 巨大鳥の大人 | 14 | **112** |
 
 ---
 
@@ -134,13 +137,13 @@
 |---|---|---|---|
 | 1 | 英語を見て、日本語の意味を4択 | dog → いぬ／ねこ／とり／さかな | |
 | 2 | 絵を見て、英語を4択 | 🍎 → apple／banana／milk／cake | 絵文字か画像がある単語のみ |
-| 3 | 英語の音を聞いて、日本語の意味を4択 | 🔊「dog」→ いぬ／ねこ／… | 何度でも聞き直せるボタン |
-| 4 | 絵を見て、ばらばらの文字を並べ替えてつづりを作る | 🐶 + g・d・o → dog | 絵文字か画像がある単語のみ |
+| 3 | 英語の音を聞いて、日本語の意味を4択 | 🔊「dog」→ いぬ／ねこ／… | 何度でも聞き直せるボタン | 
+| 4 | 英語の短い文章の空欄の単語を選ぶ | I want to drink some cold _____ after running.→bread/water/rice/meat |
 | 5 | まちがったつづりの中から正しいつづりを4択 | dog／dug／dod／bog → dog | |
 
 - 選択肢の誤答は、出題対象の単語から選ぶ（なるべく同じカテゴリから）
 - 形式5の誤つづりは自動生成（1文字入れ替え・母音の置き換え・文字の重複/欠落など）。実在する別の英単語と同じになったものは除外
-- 形式4は文字タイルをタッチで並べる。まちがえたタイルはタッチで戻せる
+- 形式4は単語タイルをタッチで選ぶ。複数形等の間違いやすい単語も4回に１回程度バリエーションとして入れてもよい
 - 同じセット内で同じ単語をなるべく繰り返さない。よく間違える単語は少し出やすくする
 - 音声は端末の読み上げ機能（Web Speech API、英語 en-US）を使う。英語音声がない端末では形式3を出さない
 
@@ -158,7 +161,7 @@
 2. 端末内で文字認識（Tesseract.js、英語のみ）。**写真を外部に送らない**。認識用データ（英語）はリポジトリに同梱し、外部から読み込まない
 3. 読み取った英単語の候補を一覧表示。大人がチェック・修正
 4. 辞書にある単語は意味・絵文字を自動で埋める。辞書にない単語は大人が意味を手入力
-5. 「追加」で出題ONになる
+5. 「選択して追加」「まとめて追加」で出題ONになる
 
 ---
 
@@ -212,7 +215,7 @@
 
 - HTML / CSS / JavaScript のWebアプリ（PWA）。Androidタブレットのホーム画面に追加して、アプリのように起動できる
 - オフラインでも動く（Service Workerでキャッシュ）
-- 保存はすべて端末内（IndexedDB。小さな設定はlocalStorageでも可）。外部サーバーなし
+- 保存はすべて端末内（IndexedDB。小さな設定はlocalStorageでも可）
 - 外部CDNは使わず、使うライブラリ（Tesseract.jsなど）はリポジトリに同梱
 - フォルダ構成（目安）
   ```
@@ -222,14 +225,17 @@
   css/
   js/
   data/words.json
-  images/characters/   ← 子どもの絵（44枚）
+  images/characters/   ← 子どもの絵（48枚）
   images/words/        ← 単語の絵（任意）
   lib/                 ← 同梱ライブラリ
   ```
 
-### 要決定：タブレットへの届け方
-リポジトリは非公開。タブレットで開くための置き場所を、作業開始前に大人と相談して決めること。
-候補を、手間・費用・「URLを知っていれば他人も開けるか」の観点で比較して説明する。
+### タブレットへの届け方（決定）
+- リポジトリは **Public**、公開は **GitHub Pages**（mainブランチのルートから配信）
+- URLは `https://ユーザー名.github.io/リポジトリ名/` になるため、**パスはすべて相対パス**で書く（manifest.json の start_url / scope、Service Worker の登録パスとキャッシュ対象も含む）
+- Service Workerのキャッシュにはバージョン番号をつけ、更新したら古いキャッシュが消えて新しい版が読み込まれるようにする
+- 作業はブランチで行い、各段階の終わりに **mainへ反映する手順**（プルリクエストの作成とマージ）を大人にわかりやすく説明する
+- 個人情報（本名・学校名・写真など）はリポジトリに入れない。PINや進み具合は端末内にのみ保存する
 
 ---
 
@@ -237,6 +243,7 @@
 
 各段階の終わりで、タブレットで確認できる状態にして大人に確認してもらう。
 
+0. **準備**：`images/characters/` の画像のファイル名が1-1の一覧と違う場合は、対応表を作って大人の確認を取ってから名前だけを変更する（1-1の取り扱いルールに従う）
 1. **基本の流れ**：スタート → たまごえらび → 花畑 → もんだい（形式1のみ） → 花をあげる → 進化（演出込み）。データ保存
 2. **クイズの全形式**：形式2〜5、単語辞書、出題ONの単語だけ出す仕組み
 3. **管理画面**：PIN、設定項目、単語の管理（手入力）、バックアップ
