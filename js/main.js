@@ -1,5 +1,4 @@
 import { COLORS, LAST_STAGE, DEFAULT_SETTINGS, stageInfo, imagePath } from './data.js';
-import { TEMP_WORDS } from './temp-words.js';
 import { load, save } from './storage.js';
 import { playPaku, playKirakira, setSoundEnabled, unlockAudio } from './sound.js';
 import { pickWords, makeQuestion } from './quiz.js';
@@ -263,7 +262,14 @@ function runEvolution(fromStage, toStage) {
 function initField() {
   $('creature').addEventListener('click', () => restartAnim($('creature'), 'hop'));
   $('btn-feed').addEventListener('click', () => { unlockAudio(); feedOne(); });
-  $('btn-quiz').addEventListener('click', () => startQuizSet());
+  $('btn-quiz').addEventListener('click', async () => {
+    // 読みこみに失敗していたら、もう一度ためす
+    if (WORDS.length < 4) {
+      try { WORDS = await loadWords(); } catch (e) { console.error(e); }
+    }
+    if (WORDS.length < 4) return;
+    startQuizSet();
+  });
   $('btn-sound').addEventListener('click', async () => {
     state.settings.soundOn = !state.settings.soundOn;
     setSoundEnabled(state.settings.soundOn);
@@ -275,7 +281,17 @@ function initField() {
 // ---- もんだい ----
 const quiz = { questions: [], index: 0, correct: 0, earned: 0, locked: false };
 
-function words() { return TEMP_WORDS; }
+// 単語辞書（data/words.json、英検5級レベル）
+let WORDS = [];
+
+async function loadWords() {
+  const res = await fetch('data/words.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`words.json: ${res.status}`);
+  const list = await res.json();
+  return list.filter((w) => w && w.en && w.ja);
+}
+
+function words() { return WORDS; }
 
 function startQuizSet() {
   const n = Math.min(state.settings.questionsPerSet, words().length);
@@ -401,6 +417,11 @@ function initQuiz() {
 // ---- はじまり ----
 async function main() {
   state = await loadState();
+  try {
+    WORDS = await loadWords();
+  } catch (e) {
+    console.error('単語辞書を読みこめませんでした', e);
+  }
   document.querySelectorAll('.flower-icon').forEach((el) => { el.innerHTML = FLOWER_SVG; });
   setSoundEnabled(state.settings.soundOn);
   initStart();
