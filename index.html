@@ -45,6 +45,7 @@
           <div class="field-buttons">
             <button id="btn-quiz" class="btn btn-main" type="button">📝 もんだいに チャレンジ</button>
             <button id="btn-feed" class="btn btn-main btn-feed" type="button">❄️ 花を あげる</button>
+            <button id="btn-zukan" class="btn btn-main btn-zukan" type="button">📖 ずかん</button>
           </div>
           <div id="field-msg" class="field-msg" aria-live="polite"></div>
         </div>
@@ -73,6 +74,18 @@
       <div id="result-flowers" class="result-flowers"></div>
       <p id="result-text" class="result-text"></p>
       <button id="btn-result-ok" class="btn btn-main" type="button">花ばたけへ もどる</button>
+    </section>
+
+    <!-- ずかん -->
+    <section id="screen-zukan" class="screen" hidden>
+      <div class="zukan-top">
+        <button id="btn-zukan-back" class="btn btn-small" type="button">もどる</button>
+        <h2 class="heading">📖 ずかん</h2>
+        <div id="zukan-count" class="zukan-count"></div>
+      </div>
+      <p class="zukan-lead">そだてきった 巨大鳥が ここに あつまるよ</p>
+      <div id="zukan-complete" class="zukan-complete" hidden>🎉 コンプリート！ 🎉</div>
+      <div id="zukan-list" class="zukan-list"></div>
     </section>
 
     <!-- 進化の演出 -->
