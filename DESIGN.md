@@ -224,7 +224,7 @@
   service-worker.js
   css/
   js/
-  data/words.json
+  data/words.json     ← 単語辞書（英検5級レベル）
   images/characters/   ← 子どもの絵（48枚）
   images/words/        ← 単語の絵（任意）
   lib/                 ← 同梱ライブラリ
