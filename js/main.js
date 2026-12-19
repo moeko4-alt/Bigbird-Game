@@ -1,4 +1,5 @@
 import { COLORS, LAST_STAGE, DEFAULT_SETTINGS, stageInfo, imagePath } from './data.js';
+import { renderZukan } from './zukan.js';
 import { TEMP_WORDS } from './temp-words.js';
 import { load, save } from './storage.js';
 import { playPaku, playKirakira, setSoundEnabled, unlockAudio } from './sound.js';
@@ -21,6 +22,7 @@ function newState() {
       correctTotal: 0,   // せいかい数モードの累計（つぎの花までの数）
     },
     mistakes: {},        // 単語ごとの まちがえた回数
+    zukan: [],           // そだてきった（巨大鳥の大人になった）色。なった順
   };
 }
 
@@ -31,8 +33,20 @@ async function loadState() {
     Object.assign(s.settings, saved.settings || {});
     Object.assign(s.progress, saved.progress || {});
     s.mistakes = saved.mistakes || {};
+    s.zukan = Array.isArray(saved.zukan) ? saved.zukan : [];
   }
+  addToZukan(s);
   return s;
+}
+
+// 巨大鳥の大人になった色を ずかんに入れる（すでにあれば何もしない）
+function addToZukan(s) {
+  const p = s.progress;
+  if (p.color && p.stage >= LAST_STAGE && !s.zukan.includes(p.color)) {
+    s.zukan.push(p.color);
+    return true;
+  }
+  return false;
 }
 
 function persist() { return save('state', state); }
@@ -50,7 +64,7 @@ const FLOWER_SVG = `
 </svg>`;
 
 // ---- 画面のきりかえ ----
-const SCREENS = ['start', 'egg', 'field', 'quiz', 'result'];
+const SCREENS = ['start', 'egg', 'field', 'quiz', 'result', 'zukan'];
 function show(name) {
   for (const s of SCREENS) $(`screen-${s}`).hidden = s !== name;
 }
@@ -170,7 +184,7 @@ async function feedOne() {
   p.flowers -= 1;
   p.fed += 1;
   const evolveNow = p.fed >= needForNext();
-  if (evolveNow) { p.stage += 1; p.fed = 0; }
+  if (evolveNow) { p.stage += 1; p.fed = 0; addToZukan(state); }
   await persist();
 
   await flyFlower($('btn-feed'), $('creature'));
@@ -264,12 +278,20 @@ function initField() {
   $('creature').addEventListener('click', () => restartAnim($('creature'), 'hop'));
   $('btn-feed').addEventListener('click', () => { unlockAudio(); feedOne(); });
   $('btn-quiz').addEventListener('click', () => startQuizSet());
+  $('btn-zukan').addEventListener('click', () => showZukan());
+  $('btn-zukan-back').addEventListener('click', () => showField());
   $('btn-sound').addEventListener('click', async () => {
     state.settings.soundOn = !state.settings.soundOn;
     setSoundEnabled(state.settings.soundOn);
     updateField();
     await persist();
   });
+}
+
+// ---- ずかん ----
+function showZukan() {
+  renderZukan(state, renderCreature);
+  show('zukan');
 }
 
 // ---- もんだい ----
