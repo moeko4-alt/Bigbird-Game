@@ -258,3 +258,17 @@ body {
   50% { transform: translate(6vmin, 55vh) rotate(180deg); }
   100% { transform: translate(-4vmin, 115vh) rotate(360deg); opacity: .9; }
 }
+
+/* 絵の背景が白いので、白いカードにのせて見せる（絵そのものは変えない） */
+.creature-area .creature, .evolve-creature, .start-eggs > div, .egg-choice .egg-img {
+  background: #fff;
+  border-radius: 28px;
+  padding: 4%;
+  border: 4px solid #ffd6e6;
+  box-shadow: 0 0 0 5px #fff, 0 9px 0 2px rgba(160, 150, 200, .35);
+}
+.start-eggs > div { border-radius: 20px; }
+.egg-choice { background: rgba(255,255,255,.55); }
+.egg-choice.selected .egg-img { border-color: #ff8db3; }
+.evolve-creature { box-shadow: 0 0 0 5px #fff, 0 8px 24px rgba(160, 150, 200, .45); }
+.placeholder { border-radius: 20px; }
