@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>白、オレンジ、緑、ターコイズのたまごをそだてよう！</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="field-bg" aria-hidden="true"></div>
+
+    <!-- スタート画面 -->
+    <section id="screen-start" class="screen">
+      <h1 class="title">白、オレンジ、緑、ターコイズの<br>たまごをそだてよう！</h1>
+      <div id="start-eggs" class="start-eggs"></div>
+      <button id="btn-start" class="btn btn-main" type="button">はじめる</button>
+    </section>
+
+    <!-- たまごえらび画面 -->
+    <section id="screen-egg" class="screen" hidden>
+      <h2 class="heading">どの たまごを そだてる？</h2>
+      <div id="egg-list" class="egg-list"></div>
+      <button id="btn-egg-ok" class="btn btn-main" type="button" disabled>この たまごに する</button>
+    </section>
+
+    <!-- 花畑画面（メイン） -->
+    <section id="screen-field" class="screen" hidden>
+      <div class="field-top">
+        <div class="flower-count" aria-label="もっている花">
+          <span class="flower-icon"></span><span>×</span><span id="flower-num">0</span>
+        </div>
+        <button id="btn-sound" class="btn btn-icon" type="button" aria-label="おと">🔊</button>
+      </div>
+      <div class="field-main">
+        <div class="creature-area">
+          <div id="creature" class="creature"></div>
+          <div id="creature-name" class="creature-name"></div>
+        </div>
+        <div class="field-panel">
+          <div class="gauge">
+            <div id="gauge-text" class="gauge-text"></div>
+            <div class="gauge-bar"><div id="gauge-fill" class="gauge-fill"></div></div>
+          </div>
+          <div class="field-buttons">
+            <button id="btn-quiz" class="btn btn-main" type="button">📝 もんだいに チャレンジ</button>
+            <button id="btn-feed" class="btn btn-main btn-feed" type="button">❄️ 花を あげる</button>
+          </div>
+          <div id="field-msg" class="field-msg" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- もんだい画面 -->
+    <section id="screen-quiz" class="screen" hidden>
+      <div class="quiz-top">
+        <button id="btn-quiz-quit" class="btn btn-small" type="button">やめる</button>
+        <div id="quiz-progress" class="quiz-progress"></div>
+      </div>
+      <div id="quiz-rule" class="quiz-rule"></div>
+      <div class="quiz-card">
+        <div class="quiz-ask">この ことばの いみは どれかな？</div>
+        <div id="quiz-word" class="quiz-word" lang="en"></div>
+      </div>
+      <div id="quiz-choices" class="quiz-choices"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <button id="btn-quiz-next" class="btn btn-main" type="button" hidden>つぎへ</button>
+    </section>
+
+    <!-- セットのけっか -->
+    <section id="screen-result" class="screen" hidden>
+      <h2 id="result-title" class="heading"></h2>
+      <div id="result-flowers" class="result-flowers"></div>
+      <p id="result-text" class="result-text"></p>
+      <button id="btn-result-ok" class="btn btn-main" type="button">花ばたけへ もどる</button>
+    </section>
+
+    <!-- 進化の演出 -->
+    <div id="evolve" class="evolve" hidden>
+      <div id="petals" class="petals" aria-hidden="true"></div>
+      <div id="evolve-creature" class="creature evolve-creature"></div>
+      <div id="evolve-text" class="evolve-text"></div>
+      <button id="btn-evolve-ok" class="btn btn-main" type="button" hidden>やったね！</button>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
