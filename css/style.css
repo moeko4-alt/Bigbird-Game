@@ -204,6 +204,11 @@ body {
   font-size: clamp(48px, 11vmin, 110px); font-weight: bold; color: #ff6f9f;
   user-select: text;
 }
+.quiz-word.sentence {
+  font-size: clamp(26px, 5.6vmin, 54px); line-height: 1.35; color: #4a3f6b;
+  overflow-wrap: anywhere;
+}
+.quiz-hint { font-size: clamp(16px, 3vmin, 28px); color: #7a6f99; }
 .quiz-choices {
   display: grid; grid-template-columns: 1fr 1fr; gap: 2.4vmin;
   width: min(100%, 720px);
