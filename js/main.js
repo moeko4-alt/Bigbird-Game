@@ -2,7 +2,7 @@ import { COLORS, LAST_STAGE, DEFAULT_SETTINGS, stageInfo, imagePath } from './da
 import { TEMP_WORDS } from './temp-words.js';
 import { load, save } from './storage.js';
 import { playPaku, playKirakira, setSoundEnabled, unlockAudio } from './sound.js';
-import { pickWords, makeQuestion } from './quiz.js';
+import { buildSet } from './quiz.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -277,10 +277,31 @@ const quiz = { questions: [], index: 0, correct: 0, earned: 0, locked: false };
 
 function words() { return TEMP_WORDS; }
 
+// 文法の問題（data/grammar.json）。読みこめなかったときは単語の問題だけで遊べる
+let grammarAll = [];
+async function loadGrammar() {
+  try {
+    const res = await fetch('data/grammar.json');
+    if (res.ok) grammarAll = await res.json();
+  } catch (e) {
+    grammarAll = [];
+  }
+}
+function grammar() {
+  const levels = state.settings.grammarLevels || [];
+  return grammarAll.filter((g) => levels.includes(g.level));
+}
+
 function startQuizSet() {
-  const n = Math.min(state.settings.questionsPerSet, words().length);
-  const picked = pickWords(words(), n, state.mistakes);
-  quiz.questions = picked.map((w) => makeQuestion(w, words()));
+  const s = state.settings;
+  quiz.questions = buildSet({
+    words: words(),
+    grammar: grammar(),
+    total: s.questionsPerSet,
+    grammarCount: s.grammarPerSet,
+    mistakes: state.mistakes,
+  });
+  const n = quiz.questions.length;
   quiz.index = 0;
   quiz.correct = 0;
   quiz.earned = 0;
@@ -296,7 +317,14 @@ function showQuestion() {
   const q = quiz.questions[quiz.index];
   quiz.locked = false;
   $('quiz-progress').textContent = `${quiz.index + 1}もんめ / ${quiz.questions.length}もん`;
+  const isGrammar = q.kind === 'grammar';
+  $('quiz-ask').textContent = isGrammar
+    ? `（　　）に 入る ことばは どれかな？（${q.level}きゅう）`
+    : 'この ことばの いみは どれかな？';
   $('quiz-word').textContent = q.prompt;
+  $('quiz-word').classList.toggle('sentence', isGrammar);
+  $('quiz-hint').textContent = isGrammar ? q.hint : '';
+  $('quiz-hint').hidden = !isGrammar;
   $('quiz-feedback').textContent = '';
   $('quiz-feedback').className = 'quiz-feedback';
   $('btn-quiz-next').hidden = true;
@@ -306,6 +334,7 @@ function showQuestion() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'choice';
+    if (isGrammar) b.lang = 'en';
     b.textContent = c;
     b.addEventListener('click', () => answer(b, c));
     box.appendChild(b);
@@ -341,7 +370,9 @@ async function answer(btn, choice) {
     btn.classList.add('wrong');
     fb.textContent = `ざんねん！ こたえは「${q.answer}」`;
     fb.className = 'quiz-feedback ng';
-    state.mistakes[q.word.en] = (state.mistakes[q.word.en] || 0) + 1;
+    // 文法の問題は、正しい ことばを入れた文を見せる
+    if (q.kind === 'grammar') $('quiz-word').textContent = q.prompt.replace('（　　）', `[${q.answer}]`);
+    state.mistakes[q.key] = (state.mistakes[q.key] || 0) + 1;
     await persist();
     const next = $('btn-quiz-next');
     if (s.rewardMode === 'streak') {
@@ -401,6 +432,7 @@ function initQuiz() {
 // ---- はじまり ----
 async function main() {
   state = await loadState();
+  await loadGrammar();
   document.querySelectorAll('.flower-icon').forEach((el) => { el.innerHTML = FLOWER_SVG; });
   setSoundEnabled(state.settings.soundOn);
   initStart();

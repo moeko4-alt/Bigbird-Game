@@ -43,4 +43,6 @@ export const DEFAULT_SETTINGS = {
   // evolveNeeds[i] ＝ stage(i+1) から stage(i+2) へ進化するのに必要な花の数
   evolveNeeds: [4, 6, 8, 8, 10, 10, 12, 12, 14, 14, 14],
   soundOn: true,
+  grammarPerSet: 3,          // 1セットの中の 文法の問題の数（のこりは単語の問題）
+  grammarLevels: [5, 4],     // 出す文法の問題の級（英検5級・4級）
 };
