@@ -281,7 +281,7 @@ function initField() {
 // ---- もんだい ----
 const quiz = { questions: [], index: 0, correct: 0, earned: 0, locked: false };
 
-// 単語辞書（data/words.json、英検5級レベル）
+// 単語辞書（data/words.json、英検5級・4級レベル。level で級がわかる）
 let WORDS = [];
 
 async function loadWords() {
